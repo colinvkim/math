@@ -1,0 +1,20 @@
+module = "TreeCycle"
+theorems = [
+  "TreeCycle.conjecture_expanded",
+  "TreeCycle.odd_expanded",
+  "TreeCycle.conjecture_graph",
+  "TreeCycle.odd_graph",
+  "TreeCycle.long_graph",
+  "TreeCycle.cycle_iff_copy",
+  "TreeCycle.huang_zhang_chen",
+  "TreeCycle.sharp_threshold",
+  "TreeCycle.odd_formula",
+  "TreeCycle.long_formula",
+  "TreeCycle.upper",
+  "TreeCycle.few_omitted",
+  "TreeCycle.Longest.common",
+  "TreeCycle.Longest.embed",
+  "TreeCycle.Longest.all_lengths",
+  "Erdos548.tree_free_edge_bound",
+  "UnsolvedMath.LongCycle.long_cycle_of_edge_density",
+]

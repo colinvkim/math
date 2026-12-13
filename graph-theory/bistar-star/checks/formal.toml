@@ -1,0 +1,17 @@
+module = "BistarStar"
+theorems = [
+  "BistarStar.star_iff",
+  "BistarStar.bistar_iff",
+  "BistarStar.avoid_iff",
+  "BistarStar.eight_lower",
+  "BistarStar.cycle_lower",
+  "BistarStar.Check.no_completion",
+  "BistarStar.Tight.no_labels",
+  "BistarStar.Tight.balance",
+  "BistarStar.Tight.impossible",
+  "BistarStar.small_upper",
+  "BistarStar.specification",
+  "BistarStar.lower",
+  "BistarStar.exact_small",
+  "BistarStar.classification",
+]

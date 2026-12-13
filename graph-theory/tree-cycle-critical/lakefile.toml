@@ -1,0 +1,11 @@
+name = "tree-cycle-critical"
+version = "0.1.0"
+defaultTargets = ["Critical"]
+
+[[require]]
+name = "tree-cycle"
+path = "../tree-cycle-ramsey"
+
+[[lean_lib]]
+name = "Critical"
+srcDir = "checks"

@@ -1,0 +1,7 @@
+name = "jung-circumference"
+version = "0.1.0"
+defaultTargets = ["Jung"]
+
+[[lean_lib]]
+name = "Jung"
+srcDir = "checks"

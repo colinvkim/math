@@ -1,0 +1,11 @@
+name = "tree-cycle-stability"
+version = "0.1.0"
+defaultTargets = ["Stability"]
+
+[[require]]
+name = "tree-cycle-unbalanced"
+path = "../tree-cycle-unbalanced"
+
+[[lean_lib]]
+name = "Stability"
+srcDir = "checks"

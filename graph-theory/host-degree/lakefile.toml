@@ -1,0 +1,11 @@
+name = "host-degree"
+version = "0.1.0"
+defaultTargets = ["HostDegree"]
+
+[[require]]
+name = "tree-cycle"
+path = "../tree-cycle-ramsey"
+
+[[lean_lib]]
+name = "HostDegree"
+srcDir = "checks"

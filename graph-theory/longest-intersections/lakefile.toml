@@ -1,0 +1,7 @@
+name = "longest-intersections"
+version = "0.1.0"
+defaultTargets = ["Amplifier"]
+
+[[lean_lib]]
+name = "Amplifier"
+srcDir = "checks"

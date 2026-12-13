@@ -1,0 +1,11 @@
+name = "bistar-star"
+version = "0.1.0"
+defaultTargets = ["BistarStar"]
+
+[[require]]
+name = "tree-cycle"
+path = "../tree-cycle-ramsey"
+
+[[lean_lib]]
+name = "BistarStar"
+srcDir = "checks"

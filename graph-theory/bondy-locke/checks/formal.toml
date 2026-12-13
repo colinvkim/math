@@ -1,0 +1,19 @@
+module = "Labels"
+theorems = [
+  "BondyLocke.mean_pair",
+  "BondyLocke.packed_card",
+  "BondyLocke.supported",
+  "BondyLocke.blend_toll",
+  "BondyLocke.budget_average",
+  "BondyLocke.single_scale",
+  "BondyLocke.schedule",
+  "BondyLocke.event_bound",
+  "BondyLocke.Link.menger_cut",
+  "BondyLocke.Link.menger",
+  "BondyLocke.Link.Connected.link",
+  "BondyLocke.Link.LinkedEndpoints",
+  "BondyLocke.Link.both_linkages",
+  "BondyLocke.arm_weight",
+  "BondyLocke.gain",
+  "BondyLocke.cut_cost",
+]
