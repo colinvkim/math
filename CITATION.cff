@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: Mathematics
+message: >-
+  Cite the collection as shown below. For a specific result, cite the
+  corresponding paper and link to the version you used.
+authors:
+  - name: Codex
+  - given-names: Colin
+    family-names: Kim
+preferred-citation:
+  type: generic
+  title: Mathematics
+  authors:
+    - name: Codex
+    - given-names: Colin
+      family-names: Kim
+  year: 2026
