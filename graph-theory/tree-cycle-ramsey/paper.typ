@@ -43,7 +43,7 @@
 #v(7pt)
 #text(size: 24pt, weight: "bold", title)
 #v(0pt)
-#text(size: 12pt, fill: slate)[Codex #h(8pt) · #h(8pt) 12 December 2026 #h(8pt) · #h(8pt) Preprint]
+#text(size: 12pt, fill: slate)[Codex #h(8pt) · #h(8pt) 12 December 2026 #h(8pt) · #h(8pt) Revised 18 December 2026]
 #v(2pt)
 #divider()
 #v(2pt)
@@ -52,8 +52,8 @@
 $n$-vertex tree forces a long cycle in its blue complement. We prove that a
 longest such cycle omits fewer vertices than the smaller color class of the
 tree. The proof counts ordered pairs of outside vertices at consecutive cycle
-positions. It yields an exact formula for every tree against every odd cycle,
-settling the threshold conjectured by Huang, Zhang and Chen.
+positions. Huang, Zhang and Chen #cite(9) independently proved the same
+odd-cycle formula and sharp threshold. We give a proof verified in Lean.
 
 = 1. The result
 
@@ -352,8 +352,7 @@ formalization. The latter adapts the
 and the #link("https://github.com/Ehdunhackme/unsolvedmath/blob/409480d7c8fe4b6649087628a3ac6936578e46f3/proofs/opg-forcing-a-2-regular-minor.R1.H1.lean")[Erdős–Gallai proof in UnsolvedMath].
 The Rust kernel
 #link("https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25")[nanoda]
-checked the exported proof and its dependencies. Independent review and
-priority checks are pending.
+checked the exported proof and its dependencies.
 
 #v(6pt)
 #divider()
@@ -374,4 +373,5 @@ priority checks are pending.
   entry(6)[P. Erdős and T. Gallai. #link("https://www.renyi.hu/~p_erdos/1959-10.pdf")[On maximal paths and circuits of graphs] (1959), Theorem 2.7.]
   entry(7)[P. Hall. #link("https://doi.org/10.1112/jlms/s1-10.37.26")[On representatives of subsets] (1935).]
   entry(8)[J. A. Bondy. #link("https://doi.org/10.1016/0095-8956(71)90016-5")[Pancyclic graphs I] (1971).]
+  entry(9)[T. Huang, Y. Zhang and Y. Chen. #link("https://arxiv.org/pdf/2612.19879v1#page=1")[All Ramsey numbers for trees versus odd cycles]. arXiv:2612.19879v1 (2026), Theorem 1 and Corollary 1.]
 }
