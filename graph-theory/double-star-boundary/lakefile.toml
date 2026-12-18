@@ -1,0 +1,11 @@
+name = "double-star-boundary"
+version = "0.1.0"
+defaultTargets = ["Boundary"]
+
+[[require]]
+name = "bistar-star"
+path = "../bistar-star"
+
+[[lean_lib]]
+name = "Boundary"
+srcDir = "checks"

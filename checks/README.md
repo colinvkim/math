@@ -44,6 +44,7 @@ dependencies shared between projects.
 | [Stability](../graph-theory/tree-cycle-stability/FORMAL.md) | 22 | 7 | 81 | 65 | 13244 |
 | [HostDegree](../graph-theory/host-degree/FORMAL.md) | 21 | 14 | 435 | 336 | 11165 |
 | [BistarStar](../graph-theory/bistar-star/FORMAL.md) | 14 | 10 | 242 | 193 | 7528 |
+| [Boundary](../graph-theory/double-star-boundary/FORMAL.md) | 44 | 16 | 490 | 370 | 9003 |
 | [Jung](../graph-theory/jung-circumference/FORMAL.md) | 24 | 11 | 502 | 351 | 3586 |
 | [Amplifier](../graph-theory/longest-intersections/FORMAL.md) | 38 | 4 | 402 | 257 | 2985 |
 | [Labels](../graph-theory/bondy-locke/FORMAL.md) | 16 | 10 | 296 | 196 | 6405 |
@@ -54,6 +55,10 @@ Run individual `checks/check_*.py` files with Python, with assertions enabled.
 The [requirements](requirements.txt) give the tested versions.
 In particular, the [bistar bounds](../graph-theory/bistar-star/) use exact
 integer certificates. Each paper states which computations its arguments need.
+
+The [double-star proof](../graph-theory/double-star-boundary/FORMAL.md)
+has explicit finite hypotheses. Run both integer checks there to verify
+the certificate independently of Lean. The second uses a C++17 compiler.
 
 ## Papers
 
