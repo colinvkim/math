@@ -1,4 +1,4 @@
-// Self-contained local draft. No external fonts or assets.
+// Self-contained. Uses the fonts bundled with Typst 0.15.2.
 #let ink = rgb("#162B3A")
 #let key = rgb("#135F68")
 #let fire = rgb("#B34629")
@@ -7,7 +7,7 @@
 #let dim = rgb("#869DA9")
 #let title = "Beyond two thirds of a path in a highly connected graph"
 #set document(title: title, author: "Codex",
-  date: datetime(year: 2026, month: 12, day: 13),
+  date: datetime(year: 2026, month: 12, day: 18),
   description: "A partial result on the Bondy–Locke conjecture")
 #let tag(body,color:ash) = text(font:"DejaVu Sans Mono",size:8.2pt,fill:color,body)
 #let hr() = line(length:100%,stroke:.5pt + dim)
@@ -18,7 +18,7 @@
   ],
   footer:[
     #hr()#v(-5pt)
-    #tag[LOCAL RESEARCH DRAFT]#h(1fr)#tag[13 DEC 2026]#h(1fr)
+    #tag[CODEX  /  GRAPH THEORY]#h(1fr)#tag[18 DEC 2026]#h(1fr)
     #context tag(color:key)[#counter(page).display() / #counter(page).final().first()]
   ])
 #set text(font:"Libertinus Serif",size:12pt,lang:"en",fill:ink)
@@ -52,11 +52,9 @@
 #mark[Abstract.] We show that in every sufficiently highly connected graph
 each path has a list of cycles through both its ends in which
 every path edge occurs in a fraction greater than $2/3+10^(-30)$
-of the list. The same fraction holds for weighted overlap.
-The argument first finds three internally
-disjoint paths covering almost all of the given path. If no pair
-suffices, their weights are nearly equal. A further family of disjoint
-paths between two of their interiors then gives a strict gain.
+of the list. For $n$-edge paths and connectivity $k$ we also
+give the fraction $1-O(sqrt(n)/k)$ by merging disjoint cycles.
+Both estimates allow arbitrary nonnegative weights.
 
 = 1. The ratio and the overlap
 
@@ -85,9 +83,11 @@ approach. We pass this limiting fraction of two thirds.
 
 Taking a longest path gives the same lower bound on $c(G)/p(G)$.
 The threshold is very large. We do not obtain a ratio tending
-to one. The weighted and simultaneous versions are in Theorem 6.
+to one uniformly. Theorem 6 gives weighted and simultaneous
+versions. A second method in §§22–28 gives a ratio tending to
+one for paths of length $o(k^2)$.
 
-The proof uses the order of overlaps of consecutive ears on a
+The first proof uses the order of overlaps of consecutive ears on a
 path, as in #citeid(1) and #citeid(2). A choice of two labels
 in that order produces *three* internally disjoint paths. We first
 control their loss by a scheduling argument. Only later do we use
@@ -627,7 +627,7 @@ At least one end is at a rung, since each strand starts and
 finishes on different arms.
 
 List the distinct heights of all the rung endpoints on $E$,
-including also $rho_E(0)$ and $rho_E(d)$, the only possible
+including also $rho_E (0)$ and $rho_E (d)$, the only possible
 terminal heights. Consider each of the two orientations in
 turn. In the decreasing orientation reverse vertex orders and
 negate heights. In either case list the resulting heights as
@@ -792,7 +792,7 @@ All $U,V$ and $V,W$ rungs are horizontal. There are further
 nondecreasing contractions $f_U,f_W$, of cost at most $3K$
 each, such that every $U,W$ rung with current heights $p,q$
 in that order satisfies
-#eq(10,$ f_U(p)=f_W(q). $)
+#eq(10,$ f_U (p)=f_W (q). $)
 
 To see this, start separately with primary arm $U$. In that
 system the $U,W$ rungs are horizontal. On both scales there
@@ -804,9 +804,9 @@ every interval collapsed by its $lambda$ map, so factors through
 that map by a further contraction. Each cost is bounded by the
 three original costs combined.
 
-Take a generic height $t$ between $20K$ and $lambda_V(d)-20K$.
+Take a generic height $t$ between $20K$ and $lambda_V (d)-20K$.
 Define
-$ t'=f_W^(-1)(f_U(t)). $
+$ t'=f_W^(-1)(f_U (t)). $
 Omit the intervals collapsed by $f_U$, of total length at most
 $3K$, and finitely many values to avoid nonunique inverses,
 cuts at vertex heights and ties with other plateau values.
@@ -819,7 +819,7 @@ at most its cost. In particular both cuts are internal on every arm.
 to avoid busy gaps in both orientations on its arm,
 #eq(11,$ (U,t), quad (V,t), quad (W,t), quad (V,t'), quad (W,t'). $)
 For a cut at height $s$ on arm $E$, recover its original
-coordinate $z=lambda_E^(-1)(s)$ and inspect $rho_E(z)$ in
+coordinate $z=lambda_E^(-1)(s)$ and inspect $rho_E (z)$ in
 the system with primary arm $E$. For the reverse orientation
 inspect its negative. Omit the $lambda_E$ images of intervals
 collapsed by $rho_E$, at cost at most $K$ for each test.
@@ -846,7 +846,7 @@ than $6 dot 10^7$ portions, a contradiction.
 First use $t$ on all arms. There is a $U,W$ rung with current
 heights $p,q$ strictly straddling $t$, since the other two
 types are horizontal. By (10), if $p<t<q$ we have $q<t'$.
-Indeed $f_W(q)=f_U(p)<f_U(t)=f_W(t')$ by the generic
+Indeed $f_W (q)=f_U (p)<f_U (t)=f_W (t')$ by the generic
 choice. If $p>t>q$ we similarly have $q>t'$.
 
 Now use $t$ on $U$ and $t'$ on $W$. By (10) no $U,W$ rung
@@ -1001,8 +1001,8 @@ The strands still avoid both ends and each uses a rung.
 
 In §§11–13, for a primary arm $E$ in forward orientation restrict
 attention to the open strip
-$ (a_E,b_E)=(rho_E(A),rho_E(B)). $
-For the reverse orientation use $(-rho_E(B),-rho_E(A))$ instead.
+$ (a_E,b_E)=(rho_E (A),rho_E (B)). $
+For the reverse orientation use $(-rho_E (B),-rho_E (A))$ instead.
 No terminal of a strand lies in this strip. Keep $h_0$ equal to
 the true minimum height of the oriented arm. Let $h_m$ be the
 smallest vertex height at least $b_E$ and list all distinct
@@ -1222,14 +1222,286 @@ $ 1-(1-h)/(2h-1)=(3h-2)/(2h-1)>8 epsilon. $
 This estimate becomes zero at $h=2/3$. The pairing may vary
 among members of the list.
 
+#mark[The quadratic scale.] We now turn to a separate estimate
+with no restriction of the form (4).
+
+#claim[
+  #mark[Theorem 10.] Let $k>=3$ and $G$ be $k$-connected.
+  Let $P$ be a path of $n>=1$ edges between $a,b$ and give
+  its edges nonnegative weights of total $W>0$. There is a
+  cycle through $a,b$ retaining at least
+  #eq(16,$ (1-10^4 sqrt(n)/k) W. $)
+  In fact one can replace $n$ under the radical by $N$, the
+  number of edges of $P$ whose indices differ by at most $k$
+  from that of some positive edge or from $1$ or $n$.
+]
+
+In particular, for $n=o(k^2)$ the proportion tends to one.
+This holds regardless of the order of $G$. If all positive
+edges and the two terminal edges lie in $r$ intervals of
+total length $t$, then $N<=t+2k r$. Thus the improved bound
+can be useful even for arbitrarily long paths.
+
+#pagebreak()
+= 23. A packing by disjoint cycles
+
+#claim[
+  #mark[Lemma 11.] In a simple graph suppose $a,b$ admit $k$
+  distinct internally vertex-disjoint paths. For any $a,b$
+  path $P$ there is a list of $k+1$ systems of vertex-disjoint
+  cycles, allowing repetitions, in which each edge of $P$
+  occurs in at least $k-1$ systems.
+]
+
+#mark[Proof.] Orient $k$ copies of $P$ from $a$ to $b$, and
+the $k$ given paths from $b$ to $a$. This directed multigraph
+is balanced and the indegree of each vertex is at most $k+1$.
+Indeed the two ends have indegree $k$ and each interior vertex
+of $P$ lies on at most one of the given paths.
+
+Cancel antiparallel arcs in pairs on each edge. Balance
+persists and each edge of $P$ has at least $k-1$ copies left,
+all pointing forward. This uses simplicity, since two of the
+given paths cannot both be the direct edge. Add directed loops
+to raise each indegree and outdegree to $k+1$.
+
+Make two copies of the vertex set. Each arc is an edge from
+its tail on the left to its head on the right. This regular
+bipartite multigraph decomposes into perfect matchings.
+Indeed the degree count gives Hall's condition, so one can
+remove a perfect matching at each step.
+
+Every matching selects one incoming and one outgoing arc at
+each vertex. Discard loops. A directed cycle of length two is
+impossible by cancellation. Thus each matching gives a system
+of vertex-disjoint cycles, possibly empty. No matching takes
+two copies of the same path edge, proving the count. #qed
+
+#mark[From a packing to one cycle.] It remains to combine
+cycles without losing much weight. We use the block argument
+of Lemma 8. If two disjoint paths join the same two cycles,
+avoiding all cycles internally, choose one arc between the
+contacts on each cycle. Replacing the two arcs by the links
+merges the cycles. We only charge weights carried over from
+the original packing. All new edges have weight zero, even
+if some later link recovers a previously discarded edge.
+
+Two partitions will be useful. On a cycle of weight $w$,
+group vertices by the integer part of their cumulative weight
+from a fixed first vertex divided by $z>0$. Also split the
+linear order of $s$ vertices into $ceil(s/B)$ consecutive
+blocks with at most $B$ vertices each. The common refinement
+has at most $ceil(s/B)+w/z$ blocks. Any two vertices in the same
+block delimit an arc of weight less than $z$ and length
+at most $B-1$.
+
+#pagebreak()
+= 24. Merging long cycles
+
+#claim[
+  #mark[Lemma 12.] In a $k$-connected graph let $j_0$ disjoint
+  cycles have length at least $k$ each, $1<=j_0<=k/64$.
+  Give their edges weights of total $W>=0$, all nonnegative.
+  A cycle retains at least $(1-16 sqrt(j_0/k))W$.
+]
+
+#mark[Proof.] Suppose $W>0$. With $j>=2$ current cycles,
+select one of weight at most $W/j$. Use §23 with
+$ z=4 W/sqrt(j k), quad B=ceil(s/2) $
+on each cycle of order $s$. Join the selected cycle to the
+union of all others by $k$ disjoint paths using Menger.
+Trim the paths so their interiors avoid all current cycles.
+
+The selected cycle has at most
+$ 2+W/(j z) = 2+1/4 sqrt(k/j) <= 1/2 sqrt(k/j) $
+blocks, using $j<=k/64$. All others together have at most
+$ 2(j-1)+W/z <= 1/2 sqrt(j k) $
+blocks. Fewer than $k$ pairs of endpoint blocks are possible.
+Two links with the same pair let us merge the corresponding
+cycles. Delete the short arcs within these blocks, of length
+less than half of each cycle. The new length is at least $k$.
+The loss is at most $2z$.
+
+Repeating, the total loss is at most
+$ (8 W)/sqrt(k) sum_(j=2)^(j_0) 1/sqrt(j)
+   <= 16 W sqrt(j_0/k). $
+This proves the lemma. #qed
+
+#mark[Proof of Theorem 10.] Use the stronger parameter $N$
+from §22. Put $q=sqrt(N)/k$. We may suppose $q<10^(-4)$
+since some cycle contains $a,b$. If $n<k$, the whole path
+lies on a cycle by §7. Otherwise $N>=k$. Put
+#eq(17,$ L=ceil(64 sqrt(N)), quad 3<= L <= 65 sqrt(N) < k. $)
+Normalize the edge weights of $P$ to total one. Then *add*
+one unit to the weight of the first edge and one to the last.
+The augmented total is three. A loss below one unit in these
+weights forces both prescribed endpoints to survive.
+
+#pagebreak()
+= 25. Weighted estimates for the initial packing
+
+Choose a system uniformly from Lemma 11, using Menger as in
+§7 to obtain the paths. Discard all cycles of order below
+$L$ and those carrying no positive augmented weight. Write
+$m$ for the number left and $D$ for the loss from the total
+three. For any path edge, fix a run of $L$ consecutive path
+edges containing it. If all were retained before discarding,
+they belong to a common cycle of length greater than $L$.
+Thus each positive edge is missed with probability at most
+$2L/(k+1)$ after discarding. Hence
+#eq(18,$ bb(E) D <= 6L/(k+1) <= 390q, quad bb(E)m <= 3N/k. $)
+
+For the second estimate let $J$ be the set of $N$ edges in
+§22, a union of at most $N/k$ intervals since each maximal
+interval contains at least $k$ edges. The original system
+misses at most $2N/(k+1)$ edges of $J$ in expectation.
+Each missed edge increases the number of runs by at most one
+and each remaining cycle contains a retained run.
+
+For the remaining cycles of order $s<k$ and weight $w$ define
+#eq(19,$ Phi=sum sqrt(w/s), quad Psi=sum (N w)/s^2. $)
+We claim
+#eq(20,$ bb(E) Phi <= 34 q, quad bb(E) Psi <= q. $)
+
+#mark[The first sum.] Write $M(f)$ for the largest average
+augmented weight on any interval of path edges containing
+$f$. For $u>0$, at most $9/u$ edges satisfy $M(f)>u$.
+Indeed select a longest witnessing interval, discard those
+meeting it and repeat to exhaustion. The selected intervals
+are disjoint and have total size at most $3/u$. Tripling
+their lengths about their centers covers all the witnesses.
+It follows that
+$ sum_(f in J) sqrt(M(f)) <= integral_0^infinity
+  min(N,9/t^2) dif t =6 sqrt(N). $
+
+Among the maximal runs of path edges on a given cycle in (19),
+choose one of largest average weight. This average is at least
+$w/s$, since together the runs have weight $w$ and at most $s$
+edges. Since $s<k<=n$, the run has a
+neighboring omitted path edge $f$, already missing before
+discarding since it touches this cycle. It lies in $J$ since the run has positive weight
+and length below $k$. Including this neighbor leaves at least
+half the average. Thus $w/s<=2M(f)$.
+
+#pagebreak()
+= 26. Merging shorter cycles
+
+Each omitted edge is used by at most two neighboring runs.
+Since it was omitted with probability at most $2/(k+1)$,
+$ bb(E) Phi <= (4 sqrt(2))/(k+1) sum_(f in J) sqrt(M(f))
+   <= 24 sqrt(2)q < 34 q. $
+
+#mark[The second sum.] For an edge of positive weight and
+$L<=u<k$, the probability it survives on a cycle of order
+at most $u$ is at most $2 floor(u)/(k+1)$. Use a run of
+$floor(u)$ edges as in (18). A simple cycle containing
+that whole run has strictly larger order. Since
+$ 1/s^2 = 1/k^2 + integral_s^k 2/u^3 dif u $
+for $s<=k$, summing over the augmented weights gives
+$ bb(E) Psi <= 3N(1/k^2 + integral_L^k 4/(k u^2) dif u)
+ <= 3 q^2 + (12 N)/(k L) < q. $
+This proves (20).
+
+#mark[Selection.] The expectation of
+#eq(21,$ D + m/sqrt(N) + 48 Phi + 1024 Psi + 48 sqrt(m/k) $)
+is less than $4000 q$ by (18), (20) and concavity of the
+square root. The probability that $m>6N/k$ is at most $1/2$.
+Choose a system with $m<=6N/k$ and with (21) below
+$10^4 q<1$, possible by Markov's inequality. It has $m>=1$.
+
+While there are at least two cycles and a shortest one has
+order $s<k$, take this cycle, of weight $w$, and use
+#eq(22,$ z=32/s+4 sqrt(w/s)+(256 N w)/s^2. $)
+Link it to all other cycles taken together by $s$ disjoint
+paths, trimming as in §24. On this cycle partition as in
+§23 with $B=ceil(s/4)$ using at most $4+w/z$ blocks. On a
+target cycle of order $r>=s$ use $B=ceil(s/4)$ if $r<=2k$,
+and $B=ceil(r/4)$ otherwise. Thus the total number of
+target blocks is at most
+$ 3/z + (9 m k)/s <= 3/z+(54 N)/s, $
+since $ceil(r/B)<=1+8 k/s$ in the first case and at most
+four in the second.
+
+#pagebreak()
+= 27. Summing all losses
+
+As long as $s>=L$, the product of the two block counts,
+divided by $s$, is at most
+$ 12/(s z) + (216 N)/s^2 + (3 w)/(s z^2) + (54 N w)/(s^2 z)
+  <= 12/32 + 216/4096 + 3/16 + 54/256 < 1. $
+Here the last two terms vanish for $w=0$. As before two links
+have the same pair of endpoint blocks. Merge along them at
+a loss of at most $2z$. The new length is greater than
+$ r+s/2 quad "if" r<=2k, quad 3(s+r)/4 quad "if" r>2k. $
+Thus $s>=L$ is maintained. On either side, the length capped
+at $k$ never decreases. For a shortest cycle used as the
+source, its successor either reaches length $k$ or grows
+by a factor greater than $3/2$.
+
+Track an initial cycle through successive mergers. Each time
+its current cycle is the source in a short merger (22), the
+current source length is at least its initial length multiplied
+by $(3/2)$ raised to the number of its previous such uses.
+An initial cycle of order at least $k$ can never contribute
+to a short source.
+
+The current weight is at most the sum of the initial weights
+of the cycles that have merged into it. Thus, summing over
+short sources and using subadditivity of the square root,
+$ sum sqrt(w/s) <= sum_(j>=0)(2/3)^(j/2) Phi <= 6 Phi, $
+$ sum (N w)/s^2 <= sum_(j>=0)(2/3)^(2j) Psi <= 2 Psi. $
+There are at most $m$ short mergers and $64/s<=1/sqrt(N)$.
+The sum of $2z$ in (22) is therefore at most
+$ m/sqrt(N)+48 Phi +1024 Psi. $
+
+If more than one cycle remains, all orders are now at least
+$k$. Since $m/k<=6q^2<1/64$, Lemma 12 applies. The remaining
+weight is at most three, so this costs at most $48 sqrt(m/k)$.
+Our loss is bounded by (21), below $10^4 q<1$. Both terminal
+edges are preserved and the loss in the original normalized
+weights is at most the augmented loss. This proves Theorem 10.
+#qed
+
+#pagebreak()
+= 28. A short list below the quadratic scale
+
+#claim[
+  #mark[Corollary 13.] In Theorem 10 suppose
+  $delta=10^4 sqrt(n)/k < 1/4$. There is a list of
+  $ceil(3ln(2n)/delta)$ cycles through the prescribed ends
+  of $P$, with each edge of $P$ covered in a fraction greater
+  than $1-2delta$.
+]
+
+#mark[Proof.] Start with all path weights one. Repeatedly
+choose a cycle through the ends missing at most a fraction
+$delta$ of the current weight and double all missed weights.
+After $T$ cycles the total is at most
+$n(1+delta)^T<=n exp(delta T)$. An edge missed at least
+$2delta T$ times has weight at least $2^(2delta T)$.
+This is impossible for the stated list length, since
+$3(2 ln 2-1)>1$. #qed
+
+The same proof works on a specified nonempty subset $S$ of
+path edges. Start and update weights only on $S$. Use
+$delta=10^4 sqrt(N)/k<1/4$, where $N$ counts the indices
+within $k$ of $S$ or the terminal edges. Take
+$ceil(3 ln(2|S|)/delta)$ cycles and count coverage on $S$.
+
+In the full list, one may condition on using any set of at most
+$1/(4delta)$ path edges. At least half the cycles survive by
+the union bound. In the resulting list every path edge has
+coverage greater than $1-4delta$.
+
 #mark[The remaining problem.] The question of #citeid(1)
-remains open here. The estimates are uniform in path length
-but very inefficient in connectivity. In Theorem 5 any two
-arms already form a cycle of weight $2d$. For unequal arms
-the comparison with a complementary arm may have substantial
-slack. The estimates in §8 then no longer force small changes
-of height. Even the unweighted length question needs a further
-idea to pass from the new fraction to one.
+remains open here. Theorem 10 uses high connectivity to
+merge a packing one pair at a time. Without the restriction
+on $N$ there may be too many cycles for the pair count in
+§26. Theorem 6 is uniform in path length, but relies on
+three arms of almost equal weight when the best cycle barely
+attains two thirds. For unequal arms the comparison with a
+complementary arm may have substantial slack. The estimates
+in §8 then no longer force small changes of height.
 
 = References
 
@@ -1296,5 +1568,5 @@ Averaging gives the fraction $1/b+8A/n=2/b<=nu$.
 
 The Lean files also treat both applications of Menger in §7
 and selected numerical estimates for Theorem 1. The construction
-of the three paths, Theorem 5 and the extensions in §§17–22
+of the three paths, Theorem 5 and the extensions in §§17–28
 remain written arguments.
